@@ -44,7 +44,7 @@ export default function GlobalError({
         }}
       >
         <main style={{ maxWidth: 480, padding: '40px 24px', textAlign: 'center' }}>
-          <div style={{ fontSize: 13, letterSpacing: 2, color: '#2457C5', marginBottom: 12 }}>
+          <div style={{ fontSize: 13, letterSpacing: 2, color: '#0C66E4', marginBottom: 12 }}>
             GOWON 프로젝트 허브
           </div>
           <h1 style={{ fontSize: 22, fontWeight: 600, margin: '0 0 12px' }}>
@@ -78,7 +78,7 @@ export default function GlobalError({
                 fontSize: 14,
                 borderRadius: 6,
                 border: 'none',
-                background: '#2457C5',
+                background: '#0C66E4',
                 color: '#fff',
                 cursor: 'pointer',
               }}

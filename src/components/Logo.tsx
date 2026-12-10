@@ -1,18 +1,16 @@
 import Link from 'next/link';
-export function Logo() {
+
+/**
+ * GOWON 워드마크 — 모회사 사이트(gowon.co.kr)와 같은 색동 마크 + 「GOWON」(Montserrat 굵게) + 제품명.
+ * 다른 GOWON 서비스(GOWON Callbot 등)와 같은 꼴이다. 마크 파일은 public/brand/gowon-mark.png.
+ */
+export function Logo({ href = '/dashboard', label = '홈으로' }: { href?: string; label?: string }) {
   return (
-    <Link href="/dashboard" className="brand" aria-label="홈으로">
-      <div className="brand-mark">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="3" width="7" height="7" rx="1.8" fill="#fff" fillOpacity="0.95"/>
-          <rect x="14" y="3" width="7" height="7" rx="1.8" fill="#fff" fillOpacity="0.55"/>
-          <rect x="3" y="14" width="7" height="7" rx="1.8" fill="#fff" fillOpacity="0.55"/>
-          <rect x="14" y="14" width="7" height="7" rx="1.8" fill="#fff" fillOpacity="0.95"/>
-        </svg>
-      </div>
-      <div>
-        <div className="brand-name">프로젝트 허브</div>
-      </div>
+    <Link href={href} className="brand" aria-label={label}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="brand-mark" src="/brand/gowon-mark.png" alt="" width={40} height={20} />
+      <span className="brand-gw">GOWON</span>
+      <div className="brand-name">프로젝트 허브</div>
     </Link>
   );
 }
