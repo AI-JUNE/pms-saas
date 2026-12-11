@@ -51,7 +51,7 @@ export default function Page() {
   const statOf = (row: any): Stat | undefined => stats[String(row?.name || '').trim()] || stats[String(row?.code || '').trim()];
 
   return <ResourceView title="테스트 차수" subtitle="회차(1차, 2차, 회귀 등)별로 테스트를 묶어 계획, 진행 상태를 관리합니다." endpoint="/api/test-cycles" entity="testCycles" projectScoped
-    emptyText="등록된 테스트 차수가 없습니다. 1차, 2차, 회귀 등 회차를 만들고 테스트의 '차수' 필드로 묶어주세요."
+    emptyText="등록된 테스트 차수가 없습니다. 1차, 2차, 회귀 등 회차를 등록하고 테스트의 '차수' 필드로 연결합니다."
     columns={[
       {key:'code',label:'코드'},
       {key:'name',label:'차수명',strong:true},
@@ -64,7 +64,7 @@ export default function Page() {
         }
         const tip = ls.slice(0,8).map((l,i)=>`${i+1}. ${l}`).join('\n') + (ls.length>8?`\n… 외 ${ls.length-8}줄`:'');
         return <div className="row" title={tip} style={{gap:6,cursor:'help',maxWidth:240,whiteSpace:'nowrap'}}>
-          <span className="label-chip" style={{color:'#2457C5',fontSize:11}}>{ls.length}줄</span>
+          <span className="label-chip" style={{color:'#0C66E4',fontSize:11}}>{ls.length}줄</span>
           <span className="muted" style={{fontSize:11.5,overflow:'hidden',textOverflow:'ellipsis'}}>{ls[0]}</span>
         </div>;
       }},

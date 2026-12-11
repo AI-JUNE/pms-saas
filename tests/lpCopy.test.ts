@@ -10,7 +10,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const code = (...p: string[]) => fs.readFileSync(path.join(ROOT, ...p), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
-const FILES = [['src', 'app', 'lp', 'LpClient.tsx'], ['src', 'app', 'lp', 'page.tsx'], ['src', 'app', 'page.tsx'], ['src', 'app', 'login', 'page.tsx'], ['src', 'app', 'layout.tsx']];
+const FILES = [['src', 'app', 'lp', 'LpClient.tsx'], ['src', 'app', 'lp', 'page.tsx'], ['src', 'app', 'page.tsx'], ['src', 'app', 'login', 'page.tsx'], ['src', 'app', 'layout.tsx'], ['src', 'components', 'SiteChrome.tsx']];
 
 test('화면 문구에 가운데 점이 없다', () => {
   for (const f of FILES) assert.equal((code(...f).match(/·/g) || []).length, 0, f.join('/'));
@@ -33,11 +33,12 @@ test('움직임은 줄이기 설정을 따르고, 예시 숫자에는 데모 표
   const s = code('src', 'app', 'lp', 'LpClient.tsx');
   assert.match(s, /prefers-reduced-motion:reduce/);
   assert.match(s, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
-  assert.ok((s.match(/<em>데모 화면<\/em>/g) || []).length >= 1, '대시보드 예시에 데모 화면 표기');
+  assert.ok((s.match(/<em>예시 화면<\/em>/g) || []).length >= 1, '대시보드 예시에 예시 화면 표기(12-11 개편)');
   assert.match(s, /특정 고객사의 운영 실적이 아닙니다/);
 });
 
-test('데모 보기는 회원가입 없이 둘러보기로 들어간다', () => {
-  const s = code('src', 'app', 'lp', 'LpClient.tsx');
+test('데모 보기는 회원가입 없이 둘러보기로 들어간다(공개 화면 공통 머리말, 12-11)', () => {
+  const s = code('src', 'components', 'SiteChrome.tsx');
+  assert.match(code('src', 'app', 'lp', 'LpClient.tsx'), /<DemoButton/);
   assert.match(s, /fetch\('\/api\/auth\/guest', \{ method: 'POST' \}\)/);
 });

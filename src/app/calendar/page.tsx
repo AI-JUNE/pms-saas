@@ -37,7 +37,7 @@ export default function Page() {
     ]).then(([mt, tk, ts, is]) => {
       const out: Ev[] = [];
       (Array.isArray(mt) ? mt : []).forEach((x: any) => x.meetingDate && out.push({ date: x.meetingDate, label: x.title, kind: '회의', color: '#0e9bb8', href: '/meetings' }));
-      (Array.isArray(tk) ? tk : []).forEach((x: any) => x.endDate && x.status !== 'done' && out.push({ date: x.endDate, label: x.name, kind: '업무마감', color: '#2457C5', href: '/tasks', owner: x.assignee || '' }));
+      (Array.isArray(tk) ? tk : []).forEach((x: any) => x.endDate && x.status !== 'done' && out.push({ date: x.endDate, label: x.name, kind: '업무마감', color: '#0C66E4', href: '/tasks', owner: x.assignee || '' }));
       (Array.isArray(ts) ? ts : []).forEach((x: any) => x.dueDate && out.push({ date: x.dueDate, label: x.title, kind: '테스트기한', color: '#7c4dff', href: '/tests', owner: x.assignee || '' }));
       (Array.isArray(is) ? is : []).forEach((x: any) => x.dueDate && !['resolved', 'closed'].includes(x.status) && out.push({ date: x.dueDate, label: x.title, kind: '이슈기한', color: '#d98a16', href: '/issues', owner: x.assignee || '' }));
       setEvs(out); setLoaded(true);
@@ -76,7 +76,7 @@ export default function Page() {
       <div className="row" style={{ marginBottom: 14 }}>
         <div><h2 className="h1">캘린더 <CalendarDays style={{ width: 20, verticalAlign: -3, color: 'var(--brand)' }} />
           {overdueCount > 0 && <span title={`오늘(${todayStr}) 이전에 마감, 기한이 지난 미완료 업무, 테스트, 이슈 ${nfmt(overdueCount)}건 — 달력에서 빨강 ⚠ 로 표시됩니다`} style={{ marginLeft: 8, verticalAlign: 3, display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 9px', borderRadius: 20, fontSize: 12, fontWeight: 700, background: '#fdecec', color: '#c0392b', border: '1px solid #f0c4c4' }}>⚠ 기한 초과 {nfmt(overdueCount)}건</span>}</h2>
-          <p className="h-sub">회의, 업무 마감, 테스트/이슈 기한을 한눈에 봅니다.</p></div>
+          <p className="h-sub">회의, 업무 마감, 테스트와 이슈 기한을 달력으로 표시합니다.</p></div>
         <div className="sp" />
         <div className="row" style={{ gap: 8 }}>
           <button className="iconbtn" aria-label="이전 달" onClick={() => move(-1)}><ChevronLeft style={{ width: 18 }} /></button>
@@ -86,7 +86,7 @@ export default function Page() {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10, fontSize: 12 }}>
-        {[['회의', '#0e9bb8'], ['업무마감', '#2457C5'], ['테스트기한', '#7c4dff'], ['이슈기한', '#d98a16']].map(([l, c]) => {
+        {[['회의', '#0e9bb8'], ['업무마감', '#0C66E4'], ['테스트기한', '#7c4dff'], ['이슈기한', '#d98a16']].map(([l, c]) => {
           const off = hidden.has(l as string);
           return (
             <button key={l} type="button" onClick={() => toggleKind(l as string)} title={off ? `${l} 표시` : `${l} 숨기기`} aria-pressed={!off}

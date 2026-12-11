@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { clearAppStorage } from '@/lib/appStorage';
-import { GowonMark } from './GowonMark';
 import { filterNav, canAccessScreen, type Principal } from '@/lib/screenAccess';
 import { FAV_KEY, parseFavs, toggleFav, approvalBadges, type Approval } from '@/lib/shellPrefs';
 
@@ -166,8 +165,7 @@ export function Shell({ children, title }: { children: React.ReactNode; title: s
         ))}
         <div style={{ flex: 1 }} />
         <div className="gowon-foot">
-          <div className="gowon-cap">운영 법인</div>
-          <GowonMark />
+          <a href="https://www.gowon.co.kr" target="_blank" rel="noreferrer" className="gowon-site">운영 주식회사 고원</a>
         </div>
       </aside>
 

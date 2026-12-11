@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Logo } from '@/components/Logo';
+import { SiteHeader, SiteFooter } from '@/components/SiteChrome';
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -59,9 +60,13 @@ export default function LoginPage() {
     if (res.ok) router.push('/dashboard'); else { const d = await res.json().catch(() => ({})); setErr(d.message || '오류가 발생했습니다'); }
   }
   return (
-    <div className="auth"><div className="auth-card">
-      <div style={{ display: 'flex', justifyContent: 'center' }}><Logo /></div>
-      <p className="muted" style={{ textAlign: 'center', margin: '6px 0 24px' }}>제안과 프로젝트 수행을 잇는 업무 허브</p>
+    <div className="site">
+    <a href="#main-content" className="skip-link">본문으로 건너뛰기</a>
+    <SiteHeader />
+    <main id="main-content" className="auth auth-site"><div className="auth-card">
+      <div style={{ display: 'flex', justifyContent: 'center' }}><Logo href="/" label="GOWON 프로젝트 허브 첫 화면" /></div>
+      <h1 className="auth-h">{mode === 'login' ? '로그인' : '회원가입'}</h1>
+      <p className="muted" style={{ textAlign: 'center', margin: '4px 0 24px', fontSize: 14 }}>SI 및 공공 사업 제안과 수행 관리 플랫폼</p>
       {/* 탭 접근성(배치181, 주간 수동): tablist/tab 시맨틱 + 로빙 tabIndex + 화살표·Home/End 이동. 포커스 링은 전역 [role="tab"]:focus-visible */}
       <div className="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입 선택" onKeyDown={(e) => {
         const order: Array<'login' | 'register'> = ['login', 'register'];
@@ -90,7 +95,7 @@ export default function LoginPage() {
         </>)}
         <div className="field"><label>이메일</label><input className="in" type="email" name="email" autoComplete="username" value={form.email} onChange={set('email')} onInput={set('email')} placeholder="you@company.com" /></div>
         <div className="field"><label>비밀번호</label><input className="in" type="password" name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={form.password} onChange={set('password')} onInput={set('password')} placeholder={mode === 'login' ? '비밀번호' : '8자 이상'} />
-          {mode === 'login' && <a href="/reset-password" style={{ display: 'inline-block', marginTop: 6, fontSize: 12.5, color: 'var(--brand-600)', fontWeight: 700 }}>비밀번호를 잊으셨나요?</a>}
+          {mode === 'login' && <a href="/reset-password" style={{ display: 'inline-block', marginTop: 6, fontSize: 12.5, color: 'var(--brand-600)', fontWeight: 700 }}>비밀번호 재설정</a>}
         </div>
         {mode === 'register' && (
           <div className="field" style={{ display: 'grid', gap: 6, marginTop: 4 }}>
@@ -104,12 +109,14 @@ export default function LoginPage() {
             </label>
           </div>
         )}
-        {hint && <p className="muted" style={{ textAlign: 'center', margin: '2px 0 0', fontSize: 12, color: '#2457C5' }}>{hint}</p>}
+        {hint && <p className="muted" style={{ textAlign: 'center', margin: '2px 0 0', fontSize: 12, color: 'var(--brand)' }}>{hint}</p>}
         <button className="btn btn-pri" style={{ width: '100%', justifyContent: 'center', marginTop: 8, padding: 11 }} disabled={busy} aria-disabled={!canSubmit} title={!canSubmit ? (hint || '이메일과 비밀번호(8자 이상)를 입력하세요') : ''}>{busy ? '처리 중…' : mode === 'login' ? '로그인' : '가입하고 시작하기'}</button>
       </form>
       <button type="button" className="btn" style={{ width: '100%', justifyContent: 'center', marginTop: 14, padding: 11 }} onClick={guest} disabled={busy}>회원가입 없이 둘러보기</button>
-      <p className="muted" style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5 }}>예시 데이터가 들어 있는 데모 조직을 읽기 전용으로 봅니다. 저장이나 변경은 되지 않습니다.</p>
-      <p className="muted" style={{ textAlign: 'center', marginTop: 18 }}>처음 사용하는 조직은 위의 '회원가입'에서 관리자 계정을 만듭니다.</p>
-    </div></div>
+      <p className="muted" style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5 }}>예시 데이터가 등록된 데모 조직을 읽기 전용으로 조회합니다. 저장과 변경은 제한됩니다.</p>
+      <p className="muted" style={{ textAlign: 'center', marginTop: 18 }}>신규 조직은 회원가입에서 관리자 계정을 생성합니다.</p>
+    </div></main>
+    <SiteFooter />
+    </div>
   );
 }

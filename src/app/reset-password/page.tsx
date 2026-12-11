@@ -51,19 +51,19 @@ export default function ResetPasswordPage() {
   return (
     <div className="auth"><div className="auth-card">
       <a href="#main-content" className="skip-link">본문으로 건너뛰기</a>
-      <div style={{ display: 'flex', justifyContent: 'center' }}><Logo /></div>
+      <div style={{ display: 'flex', justifyContent: 'center' }}><Logo href="/" label="GOWON 프로젝트 허브 첫 화면" /></div>
       <main id="main-content" tabIndex={-1}>
         <h1 style={{ textAlign: 'center', fontSize: 18, fontWeight: 800, margin: '10px 0 4px' }}>비밀번호 재설정</h1>
         <p className="muted" style={{ textAlign: 'center', margin: '0 0 20px', fontSize: 13 }}>
-          {token === null ? '확인 중…' : token ? '새 비밀번호를 입력해 주세요.' : '가입한 이메일을 입력하시면 재설정 안내를 보내 드립니다.'}
+          {token === null ? '확인 중…' : token ? '새 비밀번호를 입력합니다.' : '가입한 이메일로 비밀번호 재설정 안내를 발송합니다.'}
         </p>
         {err && <div className="err" role="alert" style={{ margin: '0 0 14px' }}>{err}</div>}
         {done ? (
           <div role="status" className="card" style={{ padding: 14, fontSize: 13.5, lineHeight: 1.6 }}>
             <div style={{ fontWeight: 700, marginBottom: 6 }}>{done.message}</div>
             {done.delivery && done.delivery !== 'sent' && (
-              <div className="muted" style={{ fontSize: 12.5, color: '#2457C5' }}>
-                현재 이 서비스에는 메일 발송이 연동되어 있지 않아 안내 메일이 실제로 전송되지 않습니다. 조직 관리자에게 「사용자와 권한」 화면의 비밀번호 초기화를 요청해 주세요.
+              <div className="muted" style={{ fontSize: 12.5, color: '#0C66E4' }}>
+                현재 이 서비스에는 메일 발송이 연동되어 있지 않아 안내 메일이 실제로 전송되지 않습니다. 조직 관리자에게 「사용자와 권한」 화면의 비밀번호 초기화를 요청합니다.
               </div>
             )}
             <p style={{ marginTop: 12 }}><a href="/login" style={{ color: 'var(--brand-600)', fontWeight: 700 }}>로그인 화면으로</a></p>
