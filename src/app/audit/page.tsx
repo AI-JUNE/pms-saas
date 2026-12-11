@@ -164,7 +164,7 @@ export default function Page() {
             })}
             {loaded && rows.length === 0 && (
               <tr><td colSpan={5}><div className="empty"><Activity />
-                <div>{filtered ? '조건에 맞는 이력이 없습니다. 검색 조건을 조정해 보세요.' : '변경 이력이 없습니다. 데이터를 생성하거나 수정하면 이곳에 기록됩니다.'}</div>
+                <div>{filtered ? '조건에 맞는 이력이 없습니다. 검색 조건을 변경해 다시 조회합니다.' : '변경 이력이 없습니다. 데이터를 생성하거나 수정하면 이곳에 기록됩니다.'}</div>
               </div></td></tr>
             )}
           </tbody>

@@ -226,7 +226,7 @@ export default function Page() {
       ]}
       fields={[
         { key: 'title', label: '제목', required: true },
-        { key: 'description', label: '설명', type: 'textarea', hint: '결함이면 재현 절차, 현상, 기대결과를 한 줄에 하나씩 적어주세요' },
+        { key: 'description', label: '설명', type: 'textarea', hint: '결함이면 재현 절차, 현상, 기대결과를 한 줄에 하나씩 기재' },
         {
           key: 'type',
           label: '유형(트래커)',

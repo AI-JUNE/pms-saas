@@ -51,7 +51,7 @@ export default function Page() {
   const statOf = (row: any): Stat | undefined => stats[String(row?.name || '').trim()] || stats[String(row?.code || '').trim()];
 
   return <ResourceView title="테스트 차수" subtitle="회차(1차, 2차, 회귀 등)별로 테스트를 묶어 계획, 진행 상태를 관리합니다." endpoint="/api/test-cycles" entity="testCycles" projectScoped
-    emptyText="등록된 테스트 차수가 없습니다. 1차, 2차, 회귀 등 회차를 만들고 테스트의 '차수' 필드로 묶어주세요."
+    emptyText="등록된 테스트 차수가 없습니다. 1차, 2차, 회귀 등 회차를 등록하고 테스트의 '차수' 필드로 연결합니다."
     columns={[
       {key:'code',label:'코드'},
       {key:'name',label:'차수명',strong:true},

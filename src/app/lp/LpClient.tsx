@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import {
   FileSearch, Compass, FileText, ShieldCheck, LayoutDashboard, TrendingUp, Layers, ScanSearch, FileCheck2,
-  GitBranch, CalendarRange, Bug, Stamp, ListTree, Users, BarChart3, ArrowRight, Check,
+  GitBranch, CalendarRange, Bug, Stamp, ListTree, Users, BarChart3, ArrowRight, Check, Gauge,
   Workflow, History, Smartphone, Server, Target, ClipboardCheck, Lock, Play,
 } from 'lucide-react';
 import { SiteHeader, SiteFooter, DemoButton } from '@/components/SiteChrome';
@@ -99,7 +99,7 @@ const css = `
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.drow{grid-template-columns:1fr}}
 @media(max-width:520px){.kpi{padding:12px;gap:9px}.kpi .ring{width:34px;height:34px}.kpi .v{font-size:19px}.kpi .k{font-size:12px}.mock .body{padding:12px}.mock .tbar{padding:10px 12px}.mock .tbar .t-sub{display:none}}
 
-/* 여섯 가지 기능 */
+/* 주요 기능 */
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px;list-style:none;padding:0}
 .fn{position:relative;display:flex;flex-direction:column;height:100%;padding:30px 28px 28px;border-radius:20px;background:#fff;border:1px solid var(--line);color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
 .fn:hover{transform:translateY(-4px);border-color:#B3D0FB;box-shadow:0 22px 40px -22px rgba(12,102,228,.4)}
@@ -109,7 +109,6 @@ const css = `
 .fn .st.after{background:var(--blue-l);color:var(--blue-d)}
 .fn .ic{margin-top:20px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,var(--blue-l),#F3EEFF);color:var(--blue)}
 .fn h3{margin-top:20px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
-.fn .who{margin-top:6px;font-size:14px;font-weight:700;color:var(--blue)}
 .fn p{margin-top:10px;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
 .fn .go{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--blue)}
 @media(max-width:980px){.six{grid-template-columns:1fr 1fr}}
@@ -124,15 +123,6 @@ const css = `
 .card h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.4;margin-top:20px}
 .card p{font-size:15.5px;line-height:1.7;color:var(--ink-2);margin-top:8px}
 
-/* 기존 방식과 달라지는 점 */
-.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
-@media(max-width:980px){.pains{grid-template-columns:1fr}}
-.pain{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:16px}
-.pain .before{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.7;color:var(--ink-3)}
-.pain .before b{flex:none;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--bg-2);border-radius:6px;padding:2px 8px;margin-top:2px}
-.pain .arrow{height:1px;background:var(--line)}
-.pain h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
-.pain .after p{font-size:15.5px;line-height:1.7;color:var(--ink-2);margin-top:8px}
 
 /* 좌우 배치 */
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
@@ -212,7 +202,7 @@ const css = `
   .hero-shell{padding:8px 8px 0}
   .lp .lp-hero{border-radius:24px;padding:64px 0 180px}
   .lp-shot{margin-top:-150px;padding:0 12px}
-  .six,.grid3,.pains,.steps,.roles{margin-top:44px}
+  .six,.grid3,.steps,.roles{margin-top:44px}
   .final{padding:0 8px 80px}.final .box{border-radius:24px;padding:64px 20px}
   .gantt{padding:14px 12px}
   .gantt .scale,.gr{grid-template-columns:84px 1fr}
@@ -285,60 +275,60 @@ const GanttMock = () => (
 );
 
 /**
- * 허브의 여섯 가지 기능 — 수주 전(제안)에서 수주 후(수행, 성과)까지 순서대로.
- * 카드마다 「누가 쓰는가」와 「무엇을 하는가」를 한 문장씩. 성과 수치는 쓰지 않는다.
+ * 주요 기능 — 수주 전(제안)과 수주 후(수행, 성과) 업무 영역 순서.
+ * 문구 기준: docs/화면확인/ds1211-redesign/문구_기준.md (업계 용어, 명사구 제목, 평서형 한두 문장, 성과 수치 없음).
  */
-const SIX = [
-  { ic: FileSearch, stage: '수주 전', t: '제안 분석', href: '/apps/analysis', who: '제안 담당자', d: '제안 담당자가 제안요청서를 올려 요구사항, 배점 기준, 리스크를 대응 목록으로 정리합니다.' },
-  { ic: Compass, stage: '수주 전', t: '전략 수립', href: '/apps/strategy', who: '제안 PM', d: '제안 PM이 경쟁 구도와 발주처 요구를 정리해 수주 전략과 차별화 요소를 세웁니다.' },
-  { ic: FileText, stage: '수주 전', t: '제안서 작성', href: '/apps/authoring', who: '제안서 작성자', d: '제안서 작성자가 제안서와 발표본 초안, 발표 대본, 예상 질의를 만듭니다.' },
-  { ic: ShieldCheck, stage: '수주 전', t: '품질 검토', href: '/apps/quality', who: '제안 검토자', d: '제안 검토자가 완성한 제안서를 평가 기준에 대조해 보완할 항목을 찾습니다.' },
-  { ic: LayoutDashboard, stage: '수주 후', t: '수행 관리', href: '/dashboard', who: '수행 PM과 팀원', d: '수행 PM과 팀원이 WBS, 일정, 요구사항, 이슈, 산출물 승인으로 사업을 운영합니다.' },
-  { ic: TrendingUp, stage: '수주 후', t: '고객 성과', href: '/apps/performance', who: '사업 담당자', d: '사업 담당자가 구축 이후 방문 기록, 인터뷰, 운영 통계를 모아 고객 성과를 관리합니다.' },
+const MODULES = [
+  { ic: FileSearch, stage: '수주 전', t: '제안요청서 분석', href: '/apps/analysis', d: '제안요청서에서 요구사항, 평가 항목과 배점, 리스크 요인을 추출해 대응 목록으로 정리합니다.' },
+  { ic: Compass, stage: '수주 전', t: '제안 전략', href: '/apps/strategy', d: '경쟁 구도와 발주처 요구를 분석해 수주 전략과 차별화 요소를 도출합니다.' },
+  { ic: FileText, stage: '수주 전', t: '제안서 작성', href: '/apps/authoring', d: '제안서와 발표 자료 초안, 발표 대본, 예상 질의응답을 생성합니다.' },
+  { ic: ShieldCheck, stage: '수주 전', t: '제안 품질 검토', href: '/apps/quality', d: '평가 기준 대비 제안서의 누락 항목과 보완 사항을 점검합니다.' },
+  { ic: LayoutDashboard, stage: '수주 후', t: '사업 수행 관리', href: '/dashboard', d: 'WBS, 일정, 요구사항, 이슈, 산출물 결재를 사업 단위로 관리합니다.' },
+  { ic: TrendingUp, stage: '수주 후', t: '고객 성과 관리', href: '/apps/performance', d: '구축 이후 방문 기록, 인터뷰, 운영 통계를 고객별로 축적합니다.' },
 ];
 
-const pains = [
-  { before: '주간보고 때마다 담당자별 엑셀을 모아 진척을 다시 계산합니다.', t: '입력한 내용이 바로 집계됩니다', d: '업무, 이슈, 리스크, 진척이 대시보드에 바로 반영됩니다. 보고 자료를 따로 모으지 않습니다.' },
-  { before: '지연은 체감으로 먼저 알고, 숫자는 나중에 맞춥니다.', t: '편차를 성과지표로 확인합니다', d: '공수 기반 획득가치(EVM)로 SPI와 CPI를 계산합니다. 기준선과 어긋난 구간을 회의 전에 확인합니다.' },
-  { before: '산출물 승인 이력이 메일과 메신저에 흩어져 감리 때 다시 찾습니다.', t: '승인과 변경 이력이 한곳에 남습니다', d: '산출물 버전, 전자결재, 작업 기록이 함께 저장됩니다. 누가 언제 승인했는지 바로 조회합니다.' },
+const mgmt = [
+  { ic: BarChart3, t: '현황 자동 집계', d: '업무, 이슈, 리스크, 진척 입력값이 대시보드와 주간보고에 반영되어 담당자별 자료 취합이 필요하지 않습니다.' },
+  { ic: Gauge, t: '성과 편차 관리', d: '공수 기반 획득가치 관리(EVM)로 SPI와 CPI를 산출하고 기준선 대비 편차 구간을 표시합니다.' },
+  { ic: History, t: '결재 이력 보존', d: '산출물 버전, 결재 이력, 작업 기록을 함께 저장해 감리와 품질 점검 자료로 활용합니다.' },
 ];
 
 const caps = [
-  { ic: Layers, t: '프로젝트와 단계', d: '단계별 색과 순서를 정해 사업 구조를 잡습니다. 업무가 연결된 단계는 실수로 지워지지 않게 보호합니다.' },
-  { ic: ListTree, t: '요구사항 추적표(RTM)', d: '요구사항을 업무, 시험, 산출물과 양방향으로 연결합니다. 누락과 검증 공백이 표에 드러납니다.' },
-  { ic: Workflow, t: 'WBS와 획득가치(EVM)', d: '계층형 WBS와 공수로 PV, EV, AC를 계산하고 SPI와 CPI로 성과를 봅니다.' },
-  { ic: CalendarRange, t: '일정표(간트)', d: '끌어서 기간을 바꾸고 선후행 관계, 마일스톤, 임계 경로, 기준선을 함께 봅니다.' },
-  { ic: Bug, t: '이슈, 리스크, 시험', d: '결함과 이슈, 발생 가능성과 영향도 기반 리스크, 시험 승인을 한 흐름으로 다룹니다.' },
-  { ic: Stamp, t: '산출물 승인과 기록', d: '산출물 버전, 전자결재, 작업 기록, 데이터 내보내기로 감리와 품질 점검에 대응합니다.' },
+  { ic: Layers, t: '프로젝트와 단계', d: '단계별 순서와 색상으로 사업 구조를 정의합니다. 업무가 연결된 단계는 삭제를 제한합니다.' },
+  { ic: ListTree, t: '요구사항 추적(RTM)', d: '요구사항을 업무, 시험, 산출물과 양방향으로 연결해 누락과 검증 공백을 표시합니다.' },
+  { ic: Workflow, t: 'WBS와 획득가치 관리(EVM)', d: '계층형 WBS와 공수 기준으로 PV, EV, AC를 계산하고 SPI, CPI를 산출합니다.' },
+  { ic: CalendarRange, t: '일정 관리(간트)', d: '선후행 관계, 마일스톤, 임계 경로, 기준선을 간트 차트에 표시합니다.' },
+  { ic: Bug, t: '이슈, 리스크, 시험', d: '결함과 이슈 관리, 발생 가능성과 영향도 기반 리스크 평가, 단계별 시험 승인을 지원합니다.' },
+  { ic: Stamp, t: '산출물 결재와 기록', d: '산출물 버전 관리, 전자결재, 작업 기록, 데이터 내보내기를 제공합니다.' },
 ];
 
 const steps = [
-  { ic: Target, n: 'STEP 1', t: '계획', d: '사업 범위를 단계와 요구사항으로 정의하고 WBS로 업무를 나눕니다. 기준선을 확정해 이후 변경을 비교합니다.', out: ['WBS', '기준선', '요구사항 목록'] },
-  { ic: Play, n: 'STEP 2', t: '실행과 추적', d: '일정표, 칸반, 달력으로 진행을 추적하고 이슈, 리스크, 시험을 관리합니다. 담당자별 업무량은 자동으로 집계됩니다.', out: ['주간 진척', '이슈 대장', '시험 결과'] },
-  { ic: BarChart3, n: 'STEP 3', t: '성과와 종료', d: 'SPI와 CPI로 성과를 측정하고 산출물을 전자결재로 확정합니다. 주간보고와 엑셀 내보내기로 종료 보고를 준비합니다.', out: ['성과지표', '승인 산출물', '종료 보고'] },
+  { ic: Target, n: 'STEP 1', t: '계획 수립', d: '사업 범위를 단계와 요구사항으로 정의하고 WBS로 업무를 분해한 뒤 기준선을 확정합니다.', out: ['WBS', '기준선', '요구사항 목록'] },
+  { ic: Play, n: 'STEP 2', t: '실행과 통제', d: '간트 차트, 칸반, 달력으로 진척을 추적하며 이슈, 리스크, 시험 결과와 담당자별 업무량을 관리합니다.', out: ['주간 진척', '이슈 대장', '시험 결과'] },
+  { ic: BarChart3, n: 'STEP 3', t: '성과 측정과 종료', d: 'SPI와 CPI로 성과를 측정하고, 산출물 결재와 주간보고 내보내기로 종료 보고 자료를 준비합니다.', out: ['성과지표', '결재 산출물', '종료 보고'] },
 ];
 
 const roles = [
-  { ic: Compass, t: 'PM', d: '성과지표, 진척, 리스크를 확인하고 인력 배치와 승인을 처리합니다.' },
-  { ic: Users, t: 'PL', d: '팀 업무량과 시험 진행을 관리하고 요구사항과 업무의 연결을 점검합니다.' },
-  { ic: ClipboardCheck, t: '실무자', d: '내 업무, 이슈, 할 일을 처리합니다. 목록에서 바로 고치고 전체 검색으로 찾습니다.' },
-  { ic: BarChart3, t: '경영진', d: '사업별 현황과 주간 추이를 요약 보고서와 엑셀로 확인합니다.' },
+  { ic: Compass, t: 'PM', d: '성과지표와 리스크 검토, 인력 배치, 산출물 승인' },
+  { ic: Users, t: 'PL', d: '팀 업무량, 시험 진행, 요구사항과 업무 간 연결 상태 점검' },
+  { ic: ClipboardCheck, t: '실무자', d: '담당 업무, 이슈, 할 일 처리와 목록 직접 수정, 전체 검색' },
+  { ic: BarChart3, t: '경영진', d: '사업별 현황과 주간 추이 요약 보고서, 엑셀 내보내기' },
 ];
 
 const ops = [
-  { ic: Lock, t: '조직별 분리', d: '조직마다 데이터가 분리되고 역할 기반 권한으로 볼 수 있는 범위를 나눕니다.' },
-  { ic: History, t: '작업 기록', d: '등록, 변경, 승인, 삭제가 시각과 사용자와 함께 남습니다.' },
-  { ic: Server, t: '자동 반영', d: '배포 때 데이터 구조를 자동으로 맞춰 관리자가 따로 작업하지 않습니다.' },
-  { ic: Smartphone, t: '모바일 대응', d: '화면 크기에 맞춰 바뀌어 현장에서도 브라우저로 씁니다.' },
+  { ic: Lock, t: '조직별 데이터 분리', d: '조직 단위로 데이터를 분리하고 역할 기반 권한(RBAC)을 적용합니다.' },
+  { ic: History, t: '작업 기록', d: '등록, 변경, 승인, 삭제 이력을 시각과 사용자 정보와 함께 기록합니다.' },
+  { ic: Server, t: '스키마 자동 반영', d: '배포 시 데이터베이스 구조를 자동으로 갱신합니다.' },
+  { ic: Smartphone, t: '모바일 지원', d: '반응형 화면으로 모바일 브라우저에서도 동일한 기능을 제공합니다.' },
 ];
 
 const faqs = [
-  { q: '어느 규모의 조직에 맞습니까?', a: '조직별로 데이터가 분리되는 구조라 한 팀부터 여러 조직과 사업을 동시에 운영하는 회사까지 쓸 수 있습니다. 역할 기반 권한으로 조직마다 접근 범위를 나눕니다.' },
-  { q: '일반 이슈 관리 도구와 무엇이 다릅니까?', a: '이슈와 칸반에 더해 요구사항 추적표, 공수 기반 성과 관리, 산출물 전자결재, 조달과 인프라 관리까지 SI와 공공 사업 수행에 필요한 관리 영역을 함께 제공합니다.' },
-  { q: '성과지표와 일정표는 따로 설정해야 합니까?', a: '아닙니다. 업무에 공수를 입력하면 PV, EV, AC와 SPI, CPI가 자동으로 계산되고, 선후행 관계와 기준선이 있는 일정표가 바로 동작합니다.' },
-  { q: '제안 기능과 수행 관리는 어떻게 이어집니까?', a: '같은 계정으로 제안 분석, 전략 수립, 제안서 작성, 품질 검토를 쓰고, 수주 뒤에는 같은 허브의 수행 관리로 넘어갑니다.' },
-  { q: '가입하지 않고 먼저 볼 수 있습니까?', a: '네. "데모 보기"를 누르면 예시 데이터가 들어 있는 데모 조직을 읽기 전용으로 볼 수 있습니다. 저장이나 변경은 되지 않습니다.' },
-  { q: '누가 운영합니까?', a: '주식회사 고원(GOWON)이 운영합니다. 회사 소개는 gowon.co.kr 에서 볼 수 있습니다.' },
+  { q: '도입 가능한 조직 규모', a: '조직별 데이터 분리 구조로 단일 팀부터 여러 조직과 사업을 동시에 운영하는 기업까지 적용됩니다. 조직마다 역할 기반 권한으로 접근 범위를 구분합니다.' },
+  { q: '일반 이슈 관리 도구와의 차이', a: '이슈와 칸반 외에 요구사항 추적, 공수 기반 획득가치 관리, 산출물 전자결재, 조달과 인프라 관리 등 SI와 공공 사업 수행 관리 항목을 기본 기능으로 포함합니다.' },
+  { q: '성과지표와 일정표 설정', a: '업무에 공수를 입력하면 PV, EV, AC와 SPI, CPI가 자동 계산됩니다. 선후행 관계와 기준선은 일정표에서 바로 지정합니다.' },
+  { q: '제안 업무와 수행 관리의 연계', a: '동일 계정으로 제안요청서 분석, 제안 전략, 제안서 작성, 제안 품질 검토를 사용하고, 수주 후 같은 조직 데이터로 사업 수행 관리를 시작합니다.' },
+  { q: '가입 전 데모 이용', a: '데모 보기를 선택하면 예시 데이터가 등록된 데모 조직을 읽기 전용으로 조회합니다. 저장과 변경은 제한됩니다.' },
+  { q: '운영사', a: '주식회사 고원(GOWON)이 운영합니다. 회사 정보는 gowon.co.kr에 있습니다.' },
 ];
 
 export default function LpClient() {
@@ -391,35 +381,35 @@ export default function LpClient() {
             <div className="wrap">
               <p className="eyebrow" data-reveal>GOWON PROJECT HUB</p>
               <h1 id="hero-t" data-reveal style={{ transitionDelay: '.05s' }}>
-                제안 준비부터 사업 수행까지 한곳에서 관리합니다
+                SI 및 공공 사업<br />제안과 수행 관리 플랫폼
               </h1>
               <p className="lead" data-reveal style={{ transitionDelay: '.1s' }}>
-                GOWON 프로젝트 허브는 제안요청서 분석, 전략 수립, 제안서 작성, 품질 검토, 수행 관리, 고객 성과 관리를 한 계정으로 쓰는 업무 도구입니다.
+                제안요청서 분석부터 제안서 작성, 사업 수행 관리, 고객 성과 관리까지 수주 전후 업무를 동일한 조직 데이터로 처리합니다.
               </p>
               <div className="lp-cta" data-reveal style={{ transitionDelay: '.15s' }}>
                 <DemoButton variant="white" />
                 <Link href="/login?manual=1" className="sbtn sbtn-line">로그인</Link>
               </div>
               <ul className="chips" data-reveal style={{ transitionDelay: '.2s' }}>
-                <li>일정표와 WBS</li><li>획득가치 성과지표</li><li>요구사항 추적표</li><li>전자결재와 작업 기록</li>
+                <li>WBS</li><li>획득가치 관리(EVM)</li><li>요구사항 추적(RTM)</li><li>산출물 결재</li>
               </ul>
             </div>
           </section>
         </div>
         <div className="lp-shot" data-reveal>
           <DashMock uid="lpAreaHero" />
-          <p className="shot-note">화면의 숫자는 설명을 위한 예시입니다.</p>
+          <p className="shot-note">화면의 수치는 예시입니다.</p>
         </div>
 
         <section id="suite">
           <div className="wrap">
             <div className="center" data-reveal>
-              <p className="eyebrow">SIX FUNCTIONS</p>
-              <h2>여섯 가지 기능</h2>
-              <p className="lead">수주 전에 쓰는 네 가지와 수주 후에 쓰는 두 가지입니다.</p>
+              <p className="eyebrow">MODULES</p>
+              <h2>주요 기능</h2>
+              <p className="lead">수주 전 제안 업무와 수주 후 수행 업무로 구성됩니다.</p>
             </div>
             <ul className="six">
-              {SIX.map(({ ic: Ic, stage, t, href, d }, i) => (
+              {MODULES.map(({ ic: Ic, stage, t, href, d }, i) => (
                 <li key={t} data-reveal style={{ transitionDelay: `${(i % 3) * 0.06}s` }}>
                   <Link className="fn" href={href}>
                     <span className="top"><span className="n">{String(i + 1).padStart(2, '0')}</span><span className={`st${stage === '수주 후' ? ' after' : ''}`}>{stage}</span></span>
@@ -437,16 +427,14 @@ export default function LpClient() {
         <section className="alt" id="why">
           <div className="wrap">
             <div className="center" data-reveal>
-              <p className="eyebrow">BEFORE AND AFTER</p>
-              <h2>기존 방식과 달라지는 점</h2>
-              <p className="lead">엑셀, 이슈 관리 도구, 일정 도구, 결재 시스템을 오가던 작업을 한곳으로 모읍니다.</p>
+              <p className="eyebrow">REPORTING AND AUDIT</p>
+              <h2>현황 보고와 감리 대응</h2>
+              <p className="lead">엑셀, 이슈 관리 도구, 일정 도구, 결재 시스템에 나뉘어 있던 관리 자료를 하나의 데이터로 연결합니다.</p>
             </div>
-            <div className="pains">
-              {pains.map((p, i) => (
-                <div className="pain" key={p.t} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
-                  <div className="before"><b>기존</b><span>{p.before}</span></div>
-                  <div className="arrow" />
-                  <div className="after"><h3>{p.t}</h3><p>{p.d}</p></div>
+            <div className="grid3">
+              {mgmt.map(({ ic: Ic, t, d }, i) => (
+                <div className="card" key={t} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
+                  <div className="ci"><Ic size={24} /></div><h3>{t}</h3><p>{d}</p>
                 </div>
               ))}
             </div>
@@ -457,8 +445,8 @@ export default function LpClient() {
           <div className="wrap">
             <div className="center" data-reveal>
               <p className="eyebrow">PROJECT DELIVERY</p>
-              <h2>수행 관리에 들어 있는 기능</h2>
-              <p className="lead">SI와 공공 사업 수행에 필요한 관리 영역을 처음부터 함께 설계했습니다.</p>
+              <h2>사업 수행 관리</h2>
+              <p className="lead">SI와 공공 사업 수행에 필요한 관리 항목을 기본 기능으로 제공합니다.</p>
             </div>
             <div className="grid3">
               {caps.map(({ ic: Ic, t, d }, i) => (
@@ -476,11 +464,12 @@ export default function LpClient() {
               <div className="visual" data-reveal><GanttMock /></div>
               <div className="txt" data-reveal style={{ transitionDelay: '.08s' }}>
                 <p className="eyebrow">SCHEDULE</p>
-                <h2>기준선과 실적의 차이를 일정표에서 봅니다</h2>
+                <h2>일정 관리</h2>
+                <p className="lead">기준선과 실적을 같은 간트 차트에 겹쳐 표시합니다.</p>
                 <ul className="ticks">
-                  <li><span className="ck"><Check size={13} strokeWidth={3} /></span><span>막대를 끌어 기간을 바꾸면 <b>선후행 일정이 다시 계산</b>됩니다.</span></li>
-                  <li><span className="ck"><Check size={13} strokeWidth={3} /></span><span>점선으로 표시된 <b>기준선</b>과 실제 막대를 겹쳐 편차를 확인합니다.</span></li>
-                  <li><span className="ck"><Check size={13} strokeWidth={3} /></span><span>마일스톤과 <b>임계 경로</b>로 놓치면 안 되는 일정을 구분합니다.</span></li>
+                  <li><span className="ck"><Check size={13} strokeWidth={3} /></span><span>기간 변경 시 <b>선후행 일정 재계산</b></span></li>
+                  <li><span className="ck"><Check size={13} strokeWidth={3} /></span><span><b>기준선 대비 실적 편차</b> 표시</span></li>
+                  <li><span className="ck"><Check size={13} strokeWidth={3} /></span><span><b>마일스톤과 임계 경로</b> 구분</span></li>
                 </ul>
               </div>
             </div>
@@ -490,9 +479,9 @@ export default function LpClient() {
         <section id="flow">
           <div className="wrap">
             <div className="center" data-reveal>
-              <p className="eyebrow">HOW IT WORKS</p>
-              <h2>세 단계로 사업을 운영합니다</h2>
-              <p className="lead">기준선을 정하고, 실적을 추적하고, 성과지표로 마무리합니다. 단계마다 남는 산출물을 함께 적었습니다.</p>
+              <p className="eyebrow">PROCESS</p>
+              <h2>수행 관리 절차</h2>
+              <p className="lead">계획 수립, 실행과 통제, 성과 측정과 종료 단계별 관리 항목과 산출물입니다.</p>
             </div>
             <div className="steps">
               {steps.map(({ ic: Ic, n, t, d, out }, i) => (
@@ -509,9 +498,9 @@ export default function LpClient() {
         <section className="alt">
           <div className="wrap">
             <div className="center" data-reveal>
-              <p className="eyebrow">ROLES AND OPERATIONS</p>
-              <h2>역할별 화면과 운영 기준</h2>
-              <p className="lead">역할에 맞는 화면과 권한으로 각자 필요한 정보만 봅니다.</p>
+              <p className="eyebrow">ROLES AND SECURITY</p>
+              <h2>역할별 화면과 보안</h2>
+              <p className="lead">역할 기반 권한으로 화면과 데이터 접근 범위를 구분합니다.</p>
             </div>
             <div className="roles">
               {roles.map(({ ic: Ic, t, d }, i) => (
@@ -550,8 +539,8 @@ export default function LpClient() {
 
         <div className="final">
           <div className="box" data-reveal>
-            <h2>데모 조직에서 실제 화면을 확인하세요</h2>
-            <p>설치나 계약 없이 예시 데이터가 들어 있는 데모 조직을 읽기 전용으로 볼 수 있습니다.</p>
+            <h2>데모 환경</h2>
+            <p>예시 데이터가 등록된 데모 조직을 가입 없이 읽기 전용으로 제공합니다.</p>
             <div className="lp-cta">
               <DemoButton variant="white" />
               <Link href="/login?manual=1" className="sbtn sbtn-line">로그인</Link>

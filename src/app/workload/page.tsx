@@ -30,7 +30,7 @@ export default function Page() {
     <Shell title="업무 부하">
       <div className="row" style={{ marginBottom: 14 }}>
         <div><h2 className="h1">담당자별 업무 부하 <Gauge style={{ width: 20, verticalAlign: -3, color: 'var(--brand)' }} /></h2>
-          <p className="h-sub">인력별 진행중 업무와 미결 이슈를 합산해 부하를 한눈에 봅니다.</p></div>
+          <p className="h-sub">인력별 진행 중 업무와 미결 이슈를 합산한 업무 부하입니다.</p></div>
       </div>
 
       <div className="kpis" style={{ marginBottom: 16 }}>

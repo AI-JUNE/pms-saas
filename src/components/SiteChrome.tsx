@@ -39,8 +39,8 @@ export function SiteBrand({ href = '/' }: { href?: string }) {
 }
 
 const NAV = [
-  { href: '/#suite', label: '여섯 가지 기능' },
-  { href: '/#features', label: '수행 관리' },
+  { href: '/#suite', label: '주요 기능' },
+  { href: '/#features', label: '사업 수행 관리' },
   { href: '/pricing', label: '요금제' },
   { href: '/#faq', label: '자주 묻는 질문' },
 ];
@@ -69,13 +69,13 @@ export function SiteFooter() {
         <div className="top">
           <div>
             <SiteBrand />
-            <p>제안 준비와 사업 수행을 한 계정으로 관리하는 업무 도구입니다. 주식회사 고원이 운영합니다.</p>
+            <p>SI 및 공공 사업의 제안과 수행 관리를 위한 프로젝트 관리 플랫폼입니다.</p>
           </div>
           <div>
             <h4>SERVICE</h4>
             <ul>
-              <li><Link href="/#suite">여섯 가지 기능</Link></li>
-              <li><Link href="/#features">수행 관리</Link></li>
+              <li><Link href="/#suite">주요 기능</Link></li>
+              <li><Link href="/#features">사업 수행 관리</Link></li>
               <li><Link href="/pricing">요금제</Link></li>
             </ul>
           </div>

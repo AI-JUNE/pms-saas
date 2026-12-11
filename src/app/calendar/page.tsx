@@ -76,7 +76,7 @@ export default function Page() {
       <div className="row" style={{ marginBottom: 14 }}>
         <div><h2 className="h1">캘린더 <CalendarDays style={{ width: 20, verticalAlign: -3, color: 'var(--brand)' }} />
           {overdueCount > 0 && <span title={`오늘(${todayStr}) 이전에 마감, 기한이 지난 미완료 업무, 테스트, 이슈 ${nfmt(overdueCount)}건 — 달력에서 빨강 ⚠ 로 표시됩니다`} style={{ marginLeft: 8, verticalAlign: 3, display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 9px', borderRadius: 20, fontSize: 12, fontWeight: 700, background: '#fdecec', color: '#c0392b', border: '1px solid #f0c4c4' }}>⚠ 기한 초과 {nfmt(overdueCount)}건</span>}</h2>
-          <p className="h-sub">회의, 업무 마감, 테스트/이슈 기한을 한눈에 봅니다.</p></div>
+          <p className="h-sub">회의, 업무 마감, 테스트와 이슈 기한을 달력으로 표시합니다.</p></div>
         <div className="sp" />
         <div className="row" style={{ gap: 8 }}>
           <button className="iconbtn" aria-label="이전 달" onClick={() => move(-1)}><ChevronLeft style={{ width: 18 }} /></button>

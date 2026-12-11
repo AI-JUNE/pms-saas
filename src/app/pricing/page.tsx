@@ -8,8 +8,11 @@ import { SiteHeader, SiteFooter } from '@/components/SiteChrome';
 
 export const metadata: Metadata = {
   title: '요금제 — GOWON 프로젝트 허브',
-  description: '팀 규모에 맞춘 3단계 요금제. 계획과 WBS부터 성과관리(EVM), 요구사항 추적표(RTM), 전자결재, 테스트까지 제공합니다.',
+  description: 'GOWON 프로젝트 허브 요금제. Basic, Pro, Enterprise 요금제별로 WBS, 획득가치 관리(EVM), 요구사항 추적(RTM), 산출물 결재, 테스트 관리를 제공합니다.',
 };
+
+// 결제 연동 점검 버튼은 공개 화면에 노출하지 않는다(2026-12-11 대표 지시). 점검이 필요하면 이 값만 true 로.
+const SHOW_CHECKOUT_TEST = false;
 
 export default function PricingPage() {
   // 무료 체험 문구는 근거(env)가 있을 때만 노출한다 — 화면이 좌석 수를 하드코딩하지 않는다.
@@ -27,10 +30,10 @@ export default function PricingPage() {
             <p className="pr-eyebrow">PRICING</p>
             <h1 id="pr-t">요금제</h1>
             <p className="pr-lead">
-              계획과 WBS부터 성과관리(EVM), 전자결재, 테스트까지 사업 수행에 필요한 관리 기능을 단계별로 제공합니다.{freeTrial ? ` ${freeTrial}.` : ''}
+              WBS, 획득가치 관리(EVM), 요구사항 추적, 산출물 결재, 테스트 관리를 조직 규모에 따라 요금제별로 제공합니다.{freeTrial ? ` ${freeTrial}.` : ''}
             </p>
             <p className="pr-sub">연간 결제 기준, 부가세 별도. 월간 결제는 약 20% 높습니다.</p>
-            {!PAYMENTS_LIVE && (<p className="pr-badge">결제 기능 준비 중입니다. 지금은 무료 데모로 이용할 수 있습니다.</p>)}
+            {!PAYMENTS_LIVE && (<p className="pr-badge">결제 기능은 준비 중이며, 현재 무료 데모로 제공합니다.</p>)}
           </section>
         </div>
 
@@ -49,7 +52,7 @@ export default function PricingPage() {
               <p className="pr-desc">{t.desc}</p>
               <div className="pr-seat">{/^좌석/.test(seatClaim(t.id)) ? seatClaim(t.id) : `좌석 ${seatClaim(t.id)}`}</div>
               <Link href={t.href} className={`sbtn ${t.highlight ? 'sbtn-blue' : 'sbtn-ghost'} pr-cta`}>{t.cta}</Link>
-              {!PAYMENTS_LIVE && t.id !== 'enterprise' && <CheckoutButton planId={t.id} planName={t.name} />}
+              {SHOW_CHECKOUT_TEST && !PAYMENTS_LIVE && t.id !== 'enterprise' && <CheckoutButton planId={t.id} planName={t.name} />}
               <ul className="pr-feat">
                 {t.features.map((f) => (
                   <li key={f}><Check aria-hidden /><span>{f}</span></li>
@@ -64,7 +67,7 @@ export default function PricingPage() {
           <div className="pr-info">
             <b>도입 안내</b>
             <p>연간 약정 시 할인이 적용됩니다. 공공기관은 디지털서비스 전문계약(수의계약) 또는 나라장터 조달로 도입할 수 있습니다.
-            결제 조건과 플랜 세부 사항은 도입 문의 시 안내합니다. 지금은 무료 데모로 전체 기능을 확인할 수 있습니다.</p>
+            결제 조건과 요금제별 세부 사항은 도입 문의 시 안내합니다. 현재 무료 데모로 전체 기능을 제공합니다.</p>
             <p className="pr-links"><Link href="/terms">이용약관</Link><span aria-hidden="true">|</span><Link href="/privacy">개인정보 처리방침</Link></p>
           </div>
         </section>

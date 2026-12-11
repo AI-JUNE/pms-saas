@@ -495,7 +495,7 @@ export function ResourceView({ title, subtitle, endpoint, projectScoped, columns
                 {!collapsed.has(g) && list.map((row) => <Row key={row.id} row={row} />)}
               </Fragment>
             ))}
-            {!loading && view.length === 0 && (<tr><td colSpan={visibleColumns.length + 2}><div className="empty"><Inbox /><div>{(q || filter) ? `조건에 맞는 ${title} 항목이 없습니다. 검색어나 필터를 조정해 보세요.` : (emptyText || `아직 등록된 ${title} 항목이 없습니다. “새로 만들기”로 추가하세요.`)}</div></div></td></tr>)}
+            {!loading && view.length === 0 && (<tr><td colSpan={visibleColumns.length + 2}><div className="empty"><Inbox /><div>{(q || filter) ? `조건에 맞는 ${title} 항목이 없습니다. 검색어나 필터를 변경해 다시 조회합니다.` : (emptyText || `아직 등록된 ${title} 항목이 없습니다. “새로 만들기”로 추가하세요.`)}</div></div></td></tr>)}
             {!loading && primaryField && (
               <tr><td colSpan={visibleColumns.length + 2} style={{ padding: '6px 12px', background: 'var(--surface-2)' }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
