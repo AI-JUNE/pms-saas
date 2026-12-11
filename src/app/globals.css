@@ -518,7 +518,7 @@ a.brand:focus-visible,.btn:focus-visible{outline:2px solid var(--brand);outline-
 .site-foot .biz span+span::before{content:"";width:1px;height:12px;background:rgba(255,255,255,.22);margin:0 14px}
 .site-foot .copy{margin:12px 0 0;font-size:13.5px;color:#9AA3C4;font-family:var(--logo);font-weight:600}
 .site :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-@media (max-width:1100px){.site-gnb{display:none}.site-act{margin-left:auto}}
+@media (max-width:1100px){.site-gnb{display:none}.site-act,.site-gnb + .site-act{margin-left:auto}}
 @media (max-width:860px){.site-foot .top{grid-template-columns:1fr 1fr}.site-foot .top>div:first-child{grid-column:1/-1}}
 @media (max-width:640px){
   .site-hdr{height:60px}.site-hdr .site-in{padding:0 16px;gap:10px}
