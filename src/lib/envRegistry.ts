@@ -53,6 +53,7 @@ export interface EnvVar {
 export const ENV_VARS: EnvVar[] = [
   // ── 필수 ──
   { key: 'DATABASE_URL', kind: 'secret', group: '필수', note: 'Neon Postgres 연결 문자열. 유일한 상태 저장소' },
+  { key: 'RECOVERY_ADMIN_PASSWORD', kind: 'secret', group: '필수', note: '복구용 관리자(admin@demo.local)를 **처음 만들 때만** 쓰는 비밀번호(12자 이상). 계정이 이미 있으면 읽지 않고, 미설정이면 계정을 만들지 않는다' },
   { key: 'SESSION_COOKIE', kind: 'config', group: '필수', note: '세션 쿠키 이름(미설정 시 pms_session). 바꾸면 기존 세션이 모두 무효가 된다' },
 
   // ── 관측 ──

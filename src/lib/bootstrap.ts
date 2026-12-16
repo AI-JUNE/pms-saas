@@ -13,12 +13,14 @@ export function ensureRecoveryAdmin(): Promise<void> {
     const email = 'admin@demo.local';
     const ex = (await db.select().from(users).where(eq(users.email, email)).limit(1))[0];
     if (ex) return;
-    const [u] = await db.insert(users).values({ email, name: 'Demo Admin', passwordHash: hashPassword('admin1234') }).returning();
+    // 비밀번호는 소스에 두지 않는다. 값이 없거나 짧으면 계정을 만들지 않는다.
+    const password = process.env.RECOVERY_ADMIN_PASSWORD ?? '';
+    if (password.length < 12) { console.warn('[bootstrap] 복구용 관리자 생성 생략: RECOVERY_ADMIN_PASSWORD 미설정 또는 12자 미만'); return; }
+    const [u] = await db.insert(users).values({ email, name: 'Demo Admin', passwordHash: hashPassword(password) }).returning();
     let org = (await db.select().from(organizations).where(eq(organizations.slug, 'demo')).limit(1))[0];
     if (!org) { [org] = await db.insert(organizations).values({ slug: 'demo', name: 'GOWON 데모 조직' }).returning(); }
     await db.insert(memberships).values({ orgId: org.id, userId: u.id, role: 'admin', isOrgAdmin: true });
     await grantDefaultRoles(org.id);
-    console.log('[bootstrap] 복구용 관리자 생성: admin@demo.local / admin1234');
   })().catch((e) => { console.error('[ensureRecoveryAdmin] 실패', e); });
   return _once;
 }

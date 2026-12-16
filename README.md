@@ -10,4 +10,4 @@
 
 ## 시작
 npm install → .env에 DATABASE_URL → npm run db:push → npm run db:seed → npm run dev
-데모: admin@demo.local / admin1234
+데모 관리자 계정: admin@demo.local (비밀번호는 `RECOVERY_ADMIN_PASSWORD` 로 정함, 미설정 시 계정을 만들지 않음)

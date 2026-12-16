@@ -32,7 +32,7 @@ export default function LoginPage() {
         <div className="field"><label>비밀번호</label><input className="in" type="password" value={form.password} onChange={set('password')} placeholder="8자 이상" /></div>
         <button className="btn btn-pri" style={{ width: '100%', justifyContent: 'center', marginTop: 8, padding: 11 }} disabled={busy}>{busy ? '처리 중…' : mode === 'login' ? '로그인' : '가입하고 시작하기'}</button>
       </form>
-      <p className="muted" style={{ textAlign: 'center', marginTop: 18 }}>데모: admin@demo.local / admin1234</p>
+
     </div></div>
   );
 }
